@@ -1,4 +1,11 @@
-### 설명
+### XXX
+```python
+
+```
+```console
+
+```
+### scoped_session
 ```python
 @db_test_api.route('/request_1')
 class Request_1(Resource):
@@ -34,14 +41,6 @@ session의 identity_map은 쿼리 결과, 새롭게 추가되는 모델을 저�
 
 다른 스코프의 session은 서로 다른 identity_map을 가진다.
 
-flask_app_
-### scoped_session
-```python
-
-```
-```console
-
-```
 ### 세션 변경값 추적
 ```python
 @db_test_api.route('/request_1')
@@ -128,13 +127,43 @@ class Request_1(Resource):
 [INFO] session.new : IdentitySet([<SessionTestModel (transient 121364144)>])
 [INFO] model : <SessionTestModel 15>
 ```
+```python
+@db_test_api.route('/request_1')
+class Request_1(Resource):
+    def get(self):
+
+        new_model = SessionTestModel(name='lee', desc='hoho')
+        db.session.add(new_model)
+
+        model_han = SessionTestModel.query.filter_by(name='han').first()
+        model_han.desc = 'jehyun-moded'
+
+        model_oh = SessionTestModel.query.filter_by(name='oh').first()
+        db.session.delete(model_oh)
+
+        for value in db.session.identity_map.values():
+            
+            logger.info(value)
+
+
+        db.session.flush()
+        logger.info('session.flush() 호출')
+
+        for value in db.session.identity_map.values():
+            
+            logger.info(value)
+
+        return 200
+```
+```console
+[INFO] <SessionTestModel 16> <-- SessionTestModel.query.filter_by(name='han').first() 조회 후 수정
+[INFO] <SessionTestModel 1> <-- SessionTestModel.query.filter_by(name='oh').first() 조회 후 삭제 예약
+[INFO] session.flush() 호출
+[INFO] <SessionTestModel 16> <-- SessionTestModel.query.filter_by(name='han').first() 수정된 모델
+[INFO] <SessionTestModel 24> <-- SessionTestModel(name='lee', desc='hoho') 새로 생성된 모델 
+                                 SessionTestModel.query.filter_by(name='oh').first() 는 삭제됨
+```
 flush를 했을때는 세션의 ORM 매핑이 갱신된다.
 
 flush를 해도 DB에는 적용되지 않는다.
-### 설명
-```python
 
-```
-```console
-
-```
