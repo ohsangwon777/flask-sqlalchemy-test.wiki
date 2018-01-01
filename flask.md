@@ -1,3 +1,14 @@
+### 모델의 상태값들
+`transient` : 세선에 추가되지 않은 모델의 상태. ModelClass(name='aaa')등으로 생성만 해놓았거나, session에서 제거되었을 경우
+
+`pending` : session.add()로 세션에 추가 예정인 모델이 가지는 상태. session.flush()를 하게되면 persistent상태로 바뀐다.
+
+`persistent` : 세션에도 존재하고, 실제로 데이터 베이스에도 존재하는 모델이 가지는 상태. pending상태 모델이 flush되거나, 데이터 베이스에서 쿼리로 조회해온 경우
+
+`detached` : 데이터베이스상에는 존재하지만 세션에는 존재하지 않는 상태. 추가로 쿼리를 실행 시킬 수 없다.
+
+`expired` : session.commit()이 실행된 후 세션에 있던 persistent상태 모델들이 가지는 상태. expired로 마킹되면 새로운 값을 조회하게 된다. `expire_on_commit=False`으로 설정 할 수 있다.(흠...)
+
 ### scoped_session
 ```python
 @db_test_api.route('/request_1')
@@ -73,11 +84,11 @@ class Request_1(Resource):
 ```
 한 스코프의 세션에 추가, 변경, 삭제되는 모델 인스턴스들은 세션의 `new`, `dirty`, `deleted`속성값으로 추적/확인할 수 있다.
 
-`new` : session.add()로 pending상태인 모델 인스턴스들
-
-`dirty` : 속성값이 변경된 persistent상태인 모델 인스턴스들
-
-`deleted` : session.delete()로 detached(삭제 예정)상태인 모델 인스턴스들
+> `new` : session.add()로 pending상태인 모델 인스턴스들
+>
+> `dirty` : 속성값이 변경된 persistent상태인 모델 인스턴스들
+>
+> `deleted` : session.delete()로 detached 예정인 모델 인스턴스들
 
 flush, commit(commit을 하면 반드시 직전에 flush를 수행)시 세션의 변경값이 적용된다.
 ### flush란
