@@ -1,10 +1,3 @@
-### XXX
-```python
-
-```
-```console
-
-```
 ### scoped_session
 ```python
 @db_test_api.route('/request_1')
@@ -37,7 +30,7 @@ flask-sqlalchemy 초기화 될때 `scoped_session`을 하나 생성해서 세팅
 
 하지만 각 리퀘스트에서 조회하는 session객체들은` _app_ctx_stack.__ident_func__`로 구분되어 각각 다른 scope를 가진다.
 
-session의 `identity_map`은 쿼리 결과, 새롭게 추가되는 모델을 저장한다.
+session의 `identity_map`은 persist 상태인 모델들을 저장한다.
 
 다른 스코프의 session은 서로 다른 `identity_map`을 가진다.
 
@@ -79,6 +72,10 @@ class Request_1(Resource):
 [INFO] session.deleted : IdentitySet([])
 ```
 한 스코프의 세션에 추가, 변경, 삭제되는 모델 인스턴스들은 세션의 `new`, `dirty`, `deleted`속성값으로 추적/확인할 수 있다.
+
+`new` : session.add()로 pending상태인 모델 인스턴스들
+`dirty` : 속성값이 변경된 persistent상태인 모델 인스턴스들
+`deleted` : session.delete()로 detached(삭제 예정)상태인 모델 인스턴스들
 
 flush, commit(commit을 하면 반드시 직전에 flush를 수행)시 세션의 변경값이 적용된다.
 ### flush란
