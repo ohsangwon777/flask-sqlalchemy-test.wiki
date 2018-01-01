@@ -31,15 +31,15 @@ class Request_2(Resource):
 [INFO] request_1 session.identity_map: <sqlalchemy.orm.identity.WeakInstanceDict object at 0x065C8090>
 [INFO] request_2 session.identity_map: <sqlalchemy.orm.identity.WeakInstanceDict object at 0x065ACFB0>
 ```
-flask-sqlalchemy 초기화 될때 scoped_session을 하나 생성해서 세팅해준다.
+flask-sqlalchemy 초기화 될때 `scoped_session`을 하나 생성해서 세팅해준다.
 
 각 리퀘스트별로 session객체는 같다.
 
-하지만 각 리퀘스트에서 조회하는 session객체들은 _app_ctx_stack.__ident_func__로 구분되어 각각 다른 scope를 가진다.
+하지만 각 리퀘스트에서 조회하는 session객체들은` _app_ctx_stack.__ident_func__`로 구분되어 각각 다른 scope를 가진다.
 
-session의 identity_map은 쿼리 결과, 새롭게 추가되는 모델을 저장한다.
+session의 `identity_map`은 쿼리 결과, 새롭게 추가되는 모델을 저장한다.
 
-다른 스코프의 session은 서로 다른 identity_map을 가진다.
+다른 스코프의 session은 서로 다른 `identity_map`을 가진다.
 
 ### 세션 변경값 추적
 ```python
