@@ -74,7 +74,9 @@ class Request_1(Resource):
 한 스코프의 세션에 추가, 변경, 삭제되는 모델 인스턴스들은 세션의 `new`, `dirty`, `deleted`속성값으로 추적/확인할 수 있다.
 
 `new` : session.add()로 pending상태인 모델 인스턴스들
+
 `dirty` : 속성값이 변경된 persistent상태인 모델 인스턴스들
+
 `deleted` : session.delete()로 detached(삭제 예정)상태인 모델 인스턴스들
 
 flush, commit(commit을 하면 반드시 직전에 flush를 수행)시 세션의 변경값이 적용된다.
