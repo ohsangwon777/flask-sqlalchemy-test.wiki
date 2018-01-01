@@ -1,5 +1,42 @@
 ### 설명
 ```python
+@db_test_api.route('/request_1')
+class Request_1(Resource):
+    def get(self):
+
+        logger.info('request_1 session : {}'.format(db.session))
+        logger.info('request_1 session.identity_map: {}'.format(db.session.identity_map))
+
+        return 200
+
+@db_test_api.route('/request_2')
+class Request_2(Resource):
+    def get(self):
+
+        logger.info('request_2 session : {}'.format(db.session))
+        logger.info('request_2 session.identity_map: {}'.format(db.session.identity_map))
+
+        return 200
+```
+```console
+[INFO] request_1 session : <sqlalchemy.orm.scoping.scoped_session object at 0x05AD3630>
+[INFO] request_2 session : <sqlalchemy.orm.scoping.scoped_session object at 0x05AD3630>
+[INFO] request_1 session.identity_map: <sqlalchemy.orm.identity.WeakInstanceDict object at 0x065C8090>
+[INFO] request_2 session.identity_map: <sqlalchemy.orm.identity.WeakInstanceDict object at 0x065ACFB0>
+```
+flask-sqlalchemy 초기화 될때 scoped_session을 하나 생성해서 세팅해준다.
+
+각 리퀘스트별로 session객체는 같다.
+
+하지만 각 리퀘스트에서 조회하는 session객체들은 _app_ctx_stack.__ident_func__로 구분되어 각각 다른 scope를 가진다.
+
+session의 identity_map은 쿼리 결과, 새롭게 추가되는 모델을 저장한다.
+
+다른 스코프의 session은 서로 다른 identity_map을 가진다.
+
+flask_app_
+### scoped_session
+```python
 
 ```
 ```console
