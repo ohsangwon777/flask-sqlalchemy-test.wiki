@@ -1,4 +1,6 @@
 ### 모델의 상태값들
+모델은 여러 상태값을 가지며 session에서 add, commit, delete, flush 등이 발생했때 상태값이 바뀐다.
+
 `transient` : 세선에 추가되지 않은 모델의 상태. ModelClass(name='aaa')등으로 생성만 해놓았거나, session에서 제거되었을 경우
 
 `pending` : session.add()로 세션에 추가 예정인 모델이 가지는 상태. session.flush()를 하게되면 persistent상태로 바뀐다.
