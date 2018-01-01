@@ -42,7 +42,7 @@ class Request_1(Resource):
 [INFO] session.dirty : IdentitySet([])
 [INFO] session.deleted : IdentitySet([])
 ```
-한 스코프의 세션에 추가, 변경, 삭제되는 인스턴스들은 세션의 `new`, `dirty`, `deleted`속성값으로 확인할 수 있다.
+한 스코프의 세션에 추가, 변경, 삭제되는 모델 인스턴스들은 세션의 `new`, `dirty`, `deleted`속성값으로 추적/확인할 수 있다.
 
 flush, commit(commit을 하면 반드시 직전에 flush를 수행)시 세션의 변경값이 적용된다.
 ### flush란
